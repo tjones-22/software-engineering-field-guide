@@ -8,5 +8,6 @@ A practical reference for building web apps, working in Git, and reasoning about
 | Update my feature branch, squash commits, or undo a mistake | [Git CLI workflows](git-cli.md) |
 | Design a system and explain its failure modes | [System design](system-design.md) |
 | Pick a data structure or trace a search and sort | [Data structures and algorithms](data-structures-and-algorithms.md) |
+| Run the app in Docker, set up CI, or share a dev environment | [DevOps](devops.md) |
 
 The examples use a fictional event signup app. The diagrams are editable Mermaid blocks that render directly in GitHub Markdown. Each guide includes a worked example or a short practice exercise.

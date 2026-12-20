@@ -38,17 +38,17 @@ sequenceDiagram
     participant D as PostgreSQL
     participant W as Email worker
     C->>A: POST signup with idempotency key
-    A->>D: Begin; claim key; lock event row
+    A->>D: Begin, claim key, lock event row
     alt Existing key and same request
         D-->>A: Prior stored outcome
         A-->>C: Return original response
     else Seat available
-        A->>D: Insert signup and outbox job; store outcome; commit
+        A->>D: Insert signup and outbox job, store outcome, commit
         A-->>C: 201 Created
         W->>D: Claim pending outbox job
         Note over W: Send email and record delivery or retry
     else Event full
-        A->>D: Record conflict outcome; commit
+        A->>D: Record conflict outcome and commit
         A-->>C: 409 Conflict
     end
 ~~~
